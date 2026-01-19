@@ -1,0 +1,893 @@
+/* ================= DASHBOARD ADMIN STYLES ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Menggunakan background yang lebih konsisten */
+    background: linear-gradient(135deg, #E8F8F5 0%, #A8E6CE 100%);
+    min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+.header {
+    background: #FFFFFF;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-section img {
+    width: 50px;
+    height: auto;
+}
+
+.system-info h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1F2937;
+    margin: 0;
+}
+
+.system-info p {
+    font-size: 14px;
+    color: #6B7280;
+    margin: 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1F2937;
+}
+
+.user-role {
+    font-size: 12px;
+    color: #6B7280;
+}
+
+/* ================= NAVIGATION ================= */
+.navigation {
+    background: #FFFFFF;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border-bottom: 1px solid #E5E7EB;
+    min-height: 60px;
+    border-radius: 0 0 24px 24px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #6B7280;
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+    text-decoration: none;
+    border-bottom: 4px solid transparent;
+}
+
+.nav-item:hover {
+    color: #1ABC9C;
+    border-bottom: 4px solid #1ABC9C;
+}
+
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: #16A085;
+    border-radius: 2px;
+}
+
+.nav-item svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.notification-badge {
+    background: #EF4444;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 50%;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 5px;
+    right: -8px;
+}
+
+.logout-btn {
+    margin-left: auto;
+    padding: 12px 20px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    color: #6B7280;
+}
+
+.logout-btn:hover {
+    background: #FEF2F2;
+    color: #EF4444;
+    border-color: #EF4444;
+    border-bottom: 1px solid #E5E7EB !important;
+}
+
+
+/* ================= MAIN CONTENT & LAYOUT ================= */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px 30px; /* kanan kiri & bawah aja */
+    padding-top: 40px;   /* JARAK KHUSUS DARI STICKY */
+}
+
+
+/* Filter Section (Sudah menggunakan Flexbox) */
+.filter-section {
+    background: #FFFFFF;
+    padding: 13px 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between; /* Penting untuk penataan filter */
+    align-items: center;
+}
+
+/* Gaya baru untuk Judul Jadwal yang dipindahkan (h3 di dalam filter-section) */
+.schedule-title-filter {
+    margin: 0; 
+    padding: 0 20px;
+    /* UKURAN FONT BARU: Sama dengan "Tampilkan :" atau sedikit lebih kecil */
+    font-size: 12px; 
+    font-weight: 600; /* Tetap tebal agar menonjol */
+    color: #1F2937;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.filter-section svg {
+    width: 20px;
+    height: 20px;
+}
+
+.filter-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6B7280;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.filter-left svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: #6B7280;
+}
+
+.filter-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6B7280;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.filter-right input[type="date"] {
+    /* Style dasar input date */
+    padding: 8px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #374151;
+    cursor: pointer;
+    background-color: #fff;
+    transition: all 0.2s ease;
+}
+
+.filter-right input[type="date"]:hover {
+    border-color: #1ABC9C;;
+}
+
+.filter-right:hover {
+    background: #F3F4F6;
+    color: #16A085;;
+}
+
+/* Content Grid */
+.content-grid {
+    display: block;
+    gap: 25px;
+    max-width: 1400px;
+}
+
+/* Schedule Section */
+.schedule-section {
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+/* Setelah Judul dipindah, Hapus/Setel margin/padding h3 di sini */
+.schedule-section h3 {
+    padding: 0; /* Hapus padding lama */
+    margin: 0; /* Hapus margin lama */
+    /* Jika Anda memutuskan untuk mempertahankan h3 di sini (walau sudah dipindah), 
+       Anda harus memilih salah satu lokasi styling. */
+    font-size: 20px;
+    font-weight: 600;
+    color: #1F2937;
+}
+
+.table-container {
+    overflow-x: auto;
+    /* Sesuaikan padding atas agar tabel tidak menempel setelah judul dihapus */
+    padding: 25px; 
+}
+/* Jika Anda ingin padding bawah tabel lebih spesifik: */
+.schedule-section .table-container {
+    padding: 0 25px 25px 25px;
+}
+
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.schedule-table thead tr {
+    background: #F8FAFC;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.schedule-table th {
+    background: #F8FAFC;
+    padding: 15px 20px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 500;
+    color: #374151;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.schedule-table th:first-child {
+    border-top-left-radius: 8px;
+}
+.schedule-table th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.schedule-table td {
+    padding: 20px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+    font-size: 15px;
+    color: #374151;
+}
+
+.schedule-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.perawat-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.perawat-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.perawat-info span {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1F2937;
+}
+
+.shift-badge {
+    padding: 6px 14px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Pagi */
+.shift-pagi {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+/* Siang */
+.shift-siang {
+    background: #FFF4CC;
+    color: #6B5E2E;
+}
+
+/* Malam / IBS */
+.shift-malam {
+    background: #EDE9FE;
+    color: #5B21B6;
+}
+
+/* Libur / Cuti */
+.shift-libur {
+    background: #F3F4F6;
+    color: #374151;
+}
+
+/* Default (jaga-jaga) */
+.shift-default {
+    background: #E5E7EB;
+    color: #111827;
+}
+
+
+.waktu-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #6B7280;
+    font-size: 15px;
+}
+
+.waktu-info svg {
+    color: #6B7280;
+}
+
+.ruangan-badge {
+    background: white;
+    color: #10B981;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.action-btn.primary {
+    background: linear-gradient(to right, #3B82F6, #4F46E5);
+    color: #FFFFFF;
+}
+
+.action-btn.primary:hover {
+    background: linear-gradient(to right, #2563EB, #3B82F6);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.action-btn svg {
+    width: 18px;
+    height: 18px;
+}
+/* Styling untuk halaman Pengajuan Admin */
+
+.requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.request-card {
+    background-color: #f7f9fc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.request-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.request-details p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.status-badge {
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status-menunggu {
+    background-color: #fff4e0;
+    color: #d97706;
+}
+
+.status-disetujui {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.status-ditolak {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.request-body p {
+    font-size: 16px;
+    color: #1f2937;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.request-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.action-btn.setuju {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-btn.tolak {
+    background-color: #dc3545;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Styling untuk halaman Tambahkan Perawat */
+
+.perawat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.perawat-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1F2937;
+    margin: 0;
+}
+
+.add-perawat-btn {
+    background: #E3EAFF;
+    color: #1ABC9C;;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-perawat-btn:hover {
+    background-color: #d0f8f0;
+}
+
+.add-perawat-btn i {
+    font-size: 20px;
+}
+
+/* Modal Styling */
+.modal-input-group {
+    margin-bottom: 20px;
+}
+
+.modal-input-group label {
+    display: block;
+    font-size: 14px;
+    color: #6B7280;
+    margin-bottom: 8px;
+}
+
+.modal-input-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.modal-input-group input:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Styling untuk Modal Tambah Jadwal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1F2937;
+}
+
+.modal-input-group {
+    margin-bottom: 20px;
+}
+
+.modal-input-group label {
+    display: block;
+    font-size: 14px;
+    color: #6B7280;
+    margin-bottom: 8px;
+}
+
+.modal-input-group select,
+.modal-input-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.modal-input-group input:focus,
+.modal-input-group select:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btn-submit {
+    background: linear-gradient(to right, #3B82F6, #6366F1);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(to right, #2563EB, #4F46E5);
+}
+
+.btn-cancel {
+    background: #E5E7EB;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #374151;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: #D1D5DB;
+}
+
+@keyframes fadeIn {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Button Tambah Jadwal */
+.btn-tambah-jadwal {
+    background: linear-gradient(to right, #10B981, #059669);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    margin-left: 15px;
+}
+
+.btn-tambah-jadwal:hover {
+    background: linear-gradient(to right, #059669, #047857);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Form Group Styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+/* Button Tambah Jadwal (Duplikat style) */
+.btn-tambah-jadwal {
+    background: linear-gradient(to right, #10B981, #059669);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    margin-left: 15px;
+}
+
+.btn-tambah-jadwal:hover {
+    background: linear-gradient(to right, #059669, #047857);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Form Group Styling (Duplikat style) */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+
+/* Untuk section header yang memiliki judul dan tombol */
+.schedule-section,
+.perawat-section {
+    position: relative;
+}
+
+.schedule-section h3,
+.perawat-section h3 {
+    display: inline-block;
+    padding: 25px 25px 20px 25px;
+}
+
+/* Tombol Plus/Add */
+.btn-add,
+.add-perawat-btn,
+.btn-tambah-jadwal {
+    position: absolute;
+    top: 25px;
+    right: 30px; 
+}
+
+/* Alternatif: Jika menggunakan flex layout */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px 20px 30px; 
+}
+
+.section-header h3 {
+    margin: 0;
+    padding: 0;
+}
+
+.section-header .btn-add,
+.section-header .add-perawat-btn {
+    margin: 0;
+    position: static; 
+}
+
+/* ================= FIX POSISI PANAH DROPDOWN ================= */
+
+.modal-input-group select {
+    width: 100%;
+    padding: 12px 40px 12px 16px; 
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    appearance: none; 
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center; 
+    background-size: 20px;
+    cursor: pointer;
+}
+
+.modal-input-group select:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Untuk input date juga */
+.modal-input-group input[type="date"] {
+    padding: 12px 14px 12px 16px;
+    background-position: right 12px center; 
+}
+

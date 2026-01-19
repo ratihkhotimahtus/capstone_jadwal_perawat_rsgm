@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up()
+    {
+        Schema::table('users', function (Blueprint $table) {
+            // Cek dulu apakah kolom photo sudah ada
+            if (!Schema::hasColumn('users', 'photo')) {
+                $table->string('photo')->nullable()->after('posisi');
+            }
+            
+            // Tambah kolom dokumen_files
+            if (!Schema::hasColumn('users', 'dokumen_files')) {
+                $table->text('dokumen_files')->nullable()->after('status_aktif');
+            }
+        });
+    }
+
+    public function down()
+    {
+        Schema::table('users', function (Blueprint $table) {
+            if (Schema::hasColumn('users', 'photo')) {
+                $table->dropColumn('photo');
+            }
+            if (Schema::hasColumn('users', 'dokumen_files')) {
+                $table->dropColumn('dokumen_files');
+            }
+        });
+    }
+};

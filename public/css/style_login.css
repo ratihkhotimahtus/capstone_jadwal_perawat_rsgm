@@ -1,0 +1,394 @@
+/* ================= STYLE LOGIN ================= */
+
+/* Import font Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #E8F8F5 0%, #A8E6CE 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Kotak login - Split Layout */
+.login-container {
+    background: #FFFFFF;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    display: flex;
+    width: 950px;
+    max-width: 95%;
+    min-height: 550px;
+    overflow: hidden;
+}
+
+/* Bagian Kiri - Ilustrasi */
+.login-illustration-section {
+    flex: 1;
+    background: linear-gradient(135deg, #D4F1F4 0%, #B8E6CF 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 40px;
+    position: relative;
+}
+
+.logo-container {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 30px;
+    background: white;
+    padding: 12px;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.illustration-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #0D7377;
+    width: 100%;
+}
+
+.illustration-content h2 {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 0 0 30px 0;
+    color: #0D7377;
+}
+
+.illustration-image {
+    width: 100%;
+    max-width: 280px;
+    margin-top: 20px;
+}
+
+/* Bagian Kanan - Form Login */
+.login-form-section {
+    flex: 1;
+    padding: 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #FFFFFF;
+}
+
+.header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+/* Judul */
+.header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+    color: #1a1a1a;
+}
+
+/* Subjudul */
+.header p {
+    font-size: 14px;
+    font-weight: 400;
+    color: #8B8B8B;
+    margin: 0;
+}
+
+/* ================= INPUT GROUP ================= */
+
+.input-group {
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+/* Hide Label */
+.input-group label {
+    display: none;
+}
+
+/* ================= INPUT TEXT & PASSWORD ================= */
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 0;
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 400;
+    color: #374151;
+    box-sizing: border-box;
+    background-color: #F9FAFB;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Focus state */
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #1ABC9C;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.1);
+}
+
+/* Placeholder styling */
+input[type="text"]::placeholder,
+input[type="password"]::placeholder {
+    color: #9CA3AF;
+    font-weight: 400;
+}
+
+/* ================= DROPDOWN / SELECT ================= */
+
+.select-wrapper {
+    display: flex;
+    justify-content: flex-start !important;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+
+.select-wrapper select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid #D1D5DB;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #374151;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+}
+
+/* Hover */
+.select-wrapper select:hover {
+    border-color: #1ABC9C;
+}
+
+/* Focus */
+.select-wrapper select:focus {
+    outline: none;
+    border-color: #1ABC9C;
+    box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.1);
+}
+
+/* Placeholder color */
+.select-wrapper select option[value=""] {
+    color: #9CA3AF !important;
+}
+
+/* Arrow / icon panah */
+.select-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-top-color: #9CA3AF;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.custom-items {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 8px 0;
+    display: none;
+    z-index: 999;
+    margin-top: 5px;
+}
+
+.custom-items .option {
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #374151;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+.custom-items .option:hover {
+    background: #E8F8F5;
+    color: #1ABC9C;
+}
+
+.custom-dropdown select {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+.custom-dropdown .selected {
+    width: 100%; 
+    padding: 14px 18px; 
+    border: 1px solid #E5E5E5; 
+    border-radius: 10px; 
+    background: #FAFAFA; 
+    font-size: 15px; 
+    color: #9CA3AF; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+} 
+
+.custom-dropdown .selected:hover { 
+    border-color: #1ABC9C;
+    background-color: #FFFFFF;
+} 
+
+.custom-dropdown .selected.active, 
+.custom-dropdown .selected:focus { 
+    border-color: #1ABC9C;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.1);
+}
+
+/* ================= PASSWORD GROUP ================= */
+.password-group {
+    position: relative;
+    margin-bottom: 15px;
+    z-index: 20 !important;
+}
+
+.password-group input {
+    padding: 14px 55px 14px 18px !important;
+    background-color: #F9FAFB !important;
+}
+
+/* Toggle icon */
+.toggle-password {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    display: flex;
+    z-index: 30 !important;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.toggle-password svg { 
+    display: block;
+    width: 22px;
+    height: 22px;
+    stroke: #1ABC9C !important;
+}
+
+.toggle-password svg path,
+.toggle-password svg circle {
+    stroke: #1ABC9C !important;
+}
+
+/* Hover effect */
+.toggle-password:hover { 
+    opacity: 0.8; 
+}
+
+/* ================= TOMBOL MASUK ================= */
+.login-button {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 14px 20px !important;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(to right, #1ABC9C, #16A085);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 25px 0 0 0 !important;
+    display: block !important;
+    font-family: 'Poppins', sans-serif;
+    text-transform: none;
+}
+
+.login-button:hover {
+    background: linear-gradient(to right, #16A085, #0D7377);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26, 188, 156, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-container {
+        flex-direction: column;
+        width: 90%;
+    }
+    
+    .login-illustration-section {
+        display: none;
+    }
+    
+    .login-form-section {
+        padding: 40px 30px;
+    }
+}
+
+/* ================= ERROR MESSAGE ================= */
+.message {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    text-align: left;
+    border: 1px solid #FCA5A5;
+}
+
+/* HILANGKAN ICON MATA BAWAAN BROWSER */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input[type="password"]::-webkit-password-toggle-button {
+    display: none !important;
+}
+
+.toggle-password svg {
+    pointer-events: auto !important;
+}
+

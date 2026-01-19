@@ -1,0 +1,749 @@
+/* ================= DASHBOARD PERAWAT STYLES ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #E8F8F5 0%, #A8E6CE 100%);
+    min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+.header {
+    background: #FFFFFF;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-bottom: 1px solid #E5E7EB;
+    
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-section img {
+    width: 50px; /* Menyesuaikan ukuran logo */
+    height: auto;
+}
+
+.system-info h1 {
+    font-size: 24px; /* Menyesuaikan ukuran font */
+    font-weight: 600;
+    color: #1F2937;
+    margin: 0;
+}
+
+.system-info p {
+    font-size: 14px; /* Menyesuaikan ukuran font */
+    color: #6B7280;
+    margin: 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-avatar img {
+    width: 40px; /* Menyesuaikan ukuran avatar */
+    height: 40px; /* Menyesuaikan ukuran avatar */
+    border-radius: 50%; /* Membuat lingkaran */
+    object-fit: cover; /* Memastikan gambar mengisi area tanpa terdistorsi */
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 16px; /* Menyesuaikan ukuran font */
+    font-weight: 500;
+    color: #1F2937;
+}
+
+.user-role {
+    font-size: 12px; /* Menyesuaikan ukuran font */
+    color: #6B7280;
+}
+
+/* ================= NAVIGATION ================= */
+.navigation {
+    background: #FFFFFF;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border-bottom: 1px solid #E5E7EB;
+    min-height: 60px;
+    border-radius: 0 0 24px 24px; /* Hanya jika Anda ingin sudut melengkung di bagian bawah nav */
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0px; /* Mengurangi padding vertikal untuk border-bottom */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #6B7280;
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+    text-decoration: none; /* Menghilangkan underline default link */
+}
+
+.nav-item:hover {
+    color: #3B82F6;
+    /* border-bottom: 4px solid #3B82F6; /* Ini akan tumpang tindih dengan active */
+}
+
+.nav-item.active {
+    color: #3B82F6;
+}
+
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; /* Sesuaikan agar pas dengan border bottom navigation */
+    left: 0;
+    width: 100%;
+    height: 4px; /* Ketebalan garis bawah */
+    background-color: #3B82F6;
+    border-radius: 2px; /* Sedikit melengkung */
+}
+
+
+.nav-item svg {
+    width: 20px; /* Menyesuaikan ukuran ikon */
+    height: 20px; /* Menyesuaikan ukuran ikon */
+    flex-shrink: 0;
+}
+
+.notification-badge {
+    background: #EF4444;
+    color: #FFFFFF;
+    font-size: 10px; /* Menyesuaikan ukuran font badge */
+    font-weight: 600;
+    padding: 2px 6px; /* Menyesuaikan padding badge */
+    border-radius: 50%; /* Membuat lingkaran sempurna */
+    min-width: 18px; /* Ukuran minimum untuk angka tunggal */
+    height: 18px; /* Tinggi minimum untuk angka tunggal */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 8px; /* Sesuaikan posisi vertikal */
+    right: -20px; /* Sesuaikan posisi horizontal */
+}
+
+.logout-btn {
+    margin-left: auto; /* Mendorong tombol ke kanan */
+    padding: 12px 20px; /* Tambahkan padding yang sama dengan nav-item lain */
+    border: 1px solid #E5E7EB;
+    border-radius: 8px; /* Sudut sedikit melengkung */
+    color: #6B7280;
+}
+
+.logout-btn:hover {
+    background: #FEF2F2;
+    color: #EF4444;
+    border-color: #EF4444; /* Tambahkan warna border saat hover */
+    border-bottom: 1px solid #E5E7EB !important; /* Override border-bottom dari nav-item */
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+    padding: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Filter Section */
+.filter-section {
+    background: #FFFFFF;
+    padding: 13px 25px;
+    border-radius: 12px; /* Sudut lebih melengkung */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filter-section svg {
+    width: 20px;
+    height: 20px;     
+}
+
+.filter-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6B7280;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.filter-left svg {
+    width: 24px; /* Ukuran ikon filter */
+    height: 24px; /* Ukuran ikon filter */
+    flex-shrink: 0;
+    color: #6B7280;
+}
+
+.filter-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6B7280;
+    cursor: pointer;
+    /* padding: 8px; /* Tambahkan padding agar ikon bisa diklik dengan nyaman */
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.filter-right svg {
+    width: 24px; /* Ukuran ikon kalender */
+    height: 24px; /* Ukuran ikon kalender */
+}
+
+.filter-right:hover {
+    background: #F3F4F6;
+    color: #3B82F6;
+}
+
+/* Content Grid */
+.content-grid {
+    display: block; /* Menghilangkan grid template karena tidak ada panel kanan */
+    /* grid-template-columns: 1fr 350px; */
+    gap: 25px;
+    max-width: 1400px;
+}
+
+/* Schedule Section */
+.schedule-section {
+    background: #FFFFFF;
+    border-radius: 12px; /* Sudut lebih melengkung */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+    /* padding: 15px 24px; /* Padding diatur di dalam */
+}
+
+.schedule-section h3 {
+    padding: 25px 25px 20px 25px; /* Menyesuaikan padding judul */
+    font-size: 20px; /* Ukuran font judul */
+    font-weight: 600;
+    color: #1F2937;
+    margin: 0; /* Pastikan margin 0 */
+}
+
+.table-container {
+    overflow-x: auto;
+    padding: 0 25px 25px 25px; /* Padding untuk container tabel */
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.schedule-table thead tr {
+    background: #F8FAFC;
+    border-radius: 8px; /* Sudut melengkung pada header tabel */
+    overflow: hidden;
+}
+
+.schedule-table th {
+    background: #F8FAFC;
+    padding: 15px 20px;
+    text-align: left;
+    font-size: 15px; /* Ukuran font header tabel */
+    font-weight: 500;
+    color: #374151;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.schedule-table th:first-child {
+    border-top-left-radius: 8px;
+}
+.schedule-table th:last-child {
+    border-top-right-radius: 8px;
+}
+
+
+.schedule-table td {
+    padding: 20px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+    font-size: 15px; /* Ukuran font isi tabel */
+    color: #374151;
+}
+
+.schedule-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+.perawat-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.perawat-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Membuat lingkaran */
+    object-fit: cover;
+}
+
+.perawat-info span {
+    font-size: 15px; /* Ukuran font nama perawat di tabel */
+    font-weight: 500;
+    color: #1F2937;
+}
+
+.shift-badge {
+    padding: 6px 14px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Pagi */
+.shift-pagi {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+/* Siang */
+.shift-siang {
+    background: #FFF4CC;
+    color: #6B5E2E;
+}
+
+/* Malam / IBS */
+.shift-malam {
+    background: #EDE9FE;
+    color: #5B21B6;
+}
+
+/* Libur / Cuti */
+.shift-libur {
+    background: #F3F4F6;
+    color: #374151;
+}
+
+/* Default (jaga-jaga) */
+.shift-default {
+    background: #E5E7EB;
+    color: #111827;
+}
+
+
+.waktu-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #6B7280;
+    font-size: 15px;
+}
+.waktu-info svg {
+    color: #6B7280; /* Warna ikon jam */
+}
+
+
+.ruangan-badge {
+    background: #DBEAFE; /* Warna latar belakang ruangan */
+    color: #1D4ED8; /* Warna teks ruangan */
+    padding: 6px 15px; /* Menyesuaikan padding badge */
+    border-radius: 20px;
+    font-size: 13px; /* Menyesuaikan ukuran font badge */
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px; /* Menyesuaikan padding tombol */
+    border: none;
+    border-radius: 24px; /* Sudut lebih melengkung */
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none; /* Menghilangkan underline default link */
+}
+
+.action-btn.primary {
+    background: linear-gradient(to right, #3B82F6, #4F46E5); /* Warna gradien */
+    color: #FFFFFF;
+}
+
+.action-btn.primary:hover {
+    background: linear-gradient(to right, #2563EB, #3B82F6); /* Gradien hover */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.action-btn svg {
+    width: 18px; /* Ukuran ikon di tombol */
+    height: 18px; /* Ukuran ikon di tombol */
+}
+
+
+/* ================= FILTER DAN JUDUL DINAMIS ================= */
+
+/* Modifikasi filter-section untuk mendukung penempatan judul di tengah */
+.filter-section {
+    /* Sudah ada di kode Anda, pastikan nilainya seperti ini: */
+    /* display: flex; 
+    justify-content: space-between; 
+    align-items: center; */ 
+    
+    /* Tambahkan atau pastikan properti berikut ada untuk penataan yang sempurna: */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    /* Properti lain dari kode Anda */
+    background: #FFFFFF;
+    padding: 13px 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+/* Gaya baru untuk Judul yang dipindahkan (h3 di dalam filter-section) */
+.schedule-title-filter {
+    /* Mengambil gaya h3 dari schedule-section, tapi dimodifikasi */
+    font-weight: 500; /* atau 300 tergantung font "Tampilkan" */
+    font-size: 16px; /* samakan dengan ukuran "Tampilkan" */
+    font-family: 'Poppins', sans-serif; /* pastikan font family sama */
+    margin-left: 1px;
+    color: inherit; /* warna sama dengan parent */
+}
+
+/* Hapus padding vertikal di h3 di schedule-section (jika ada) karena sudah dipindah */
+/* .schedule-section h3 {
+    padding: 0; /* Hapus padding yang tidak perlu jika judul sudah dipindah 
+} */
+
+/* Jika Anda ingin ikon kalender di filter-right terlihat lebih baik: */
+.filter-right input[type="date"] {
+    /* Style dasar input date */
+    padding: 8px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #374151;
+    cursor: pointer;
+    background-color: #f9fafb;
+    transition: all 0.2s ease;
+}
+
+.filter-right input[type="date"]:hover {
+    border-color: #3B82F6;
+    background-color: #fff;
+}
+
+
+/* ================= MODAL ================= */
+.modal-overlay {
+    display: none; /* default hidden */
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1F2937;
+}
+
+.modal-textarea {
+    width: 100%;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    padding: 12px;
+    resize: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.modal-textarea:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+
+
+.btn-submit {
+    background: linear-gradient(to right, #3B82F6, #6366F1);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(to right, #2563EB, #4F46E5);
+}
+
+.btn-cancel {
+    background: #E5E7EB;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #374151;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: #D1D5DB;
+}
+
+@keyframes fadeIn {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Styling untuk halaman Pengajuan Saya */
+
+.requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.request-card {
+    background-color: #f7f9fc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.request-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.request-details p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.status-badge {
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status-menunggu {
+    background-color: #fff4e0;
+    color: #d97706;
+}
+
+.status-disetujui {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.status-ditolak {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.request-body p {
+    font-size: 16px;
+    color: #1f2937;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* User Info - Tambahkan cursor pointer */
+.user-info {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.user-info:hover {
+    opacity: 0.8;
+}
+
+/* Profile Photo Section */
+.profile-photo-section {
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #E5E7EB;
+    margin-bottom: 20px;
+}
+
+.photo-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 3px solid #E5E7EB;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(to right, #3B82F6, #4F46E5);
+    color: white;
+    border-radius: 24px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.upload-btn:hover {
+    background: linear-gradient(to right, #2563EB, #3B82F6);
+    transform: translateY(-1px);
+}
+
+.upload-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #6B7280;
+}
+
+/* Profile Action Button */
+.profile-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 20px;
+    background: #F3F4F6;
+    color: #374151;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.profile-action-btn:hover {
+    background: #E5E7EB;
+    border-color: #D1D5DB;
+}
+
+/* Form Group */
+.form-group {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #374151;
+    font-size: 14px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
